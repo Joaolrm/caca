@@ -1,0 +1,470 @@
+/* ── Floating hearts ── */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  font-size: 1rem;
+  opacity: 0;
+  animation: float-up 6s ease-in infinite;
+  animation-delay: calc(var(--i) * 0.5s);
+  left: calc(var(--i) * 8.3%);
+  bottom: -2rem;
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100vh) rotate(20deg);
+  }
+}
+
+/* ── Envelope intro ── */
+.envelope-screen {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  z-index: 1;
+}
+
+.envelope-content {
+  text-align: center;
+  animation: fade-in 0.8s ease;
+}
+
+.envelope-icon {
+  font-size: 4.5rem;
+  animation: wiggle 2s ease-in-out infinite;
+  margin-bottom: 1.5rem;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.envelope-title {
+  font-family: 'Sacramento', cursive;
+  font-size: 2.2rem;
+  color: #d63384;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.envelope-subtitle {
+  font-size: 1rem;
+  color: #8b6070;
+  margin-bottom: 2rem;
+}
+
+.open-btn {
+  background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+  color: white;
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 1rem 2.5rem;
+  border-radius: 3rem;
+  box-shadow: 0 6px 24px rgba(255, 107, 157, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.open-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 3px 12px rgba(255, 107, 157, 0.3);
+}
+
+/* ── Main app ── */
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+  animation: fade-in 0.6s ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Hero ── */
+.hero {
+  text-align: center;
+  padding: 2.5rem 0.5rem 1.5rem;
+}
+
+.hero-eyebrow {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #d63384;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.hero-title {
+  font-family: 'Sacramento', cursive;
+  font-size: 3rem;
+  line-height: 1.2;
+  color: #4a3040;
+}
+
+.hero-highlight {
+  color: #d63384;
+  display: block;
+  font-size: 3.5rem;
+}
+
+.hero-subtitle {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  color: #8b6070;
+}
+
+/* ── Sections ── */
+.section-title {
+  font-family: 'Sacramento', cursive;
+  font-size: 2rem;
+  color: #d63384;
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+.section-subtitle {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #a08090;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Carousel ── */
+.carousel-section {
+  margin: 1.5rem 0;
+}
+
+.carousel {
+  overflow: hidden;
+  border-radius: 1rem;
+  touch-action: pan-y;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.carousel-slide {
+  min-width: 100%;
+  padding: 0 0.25rem;
+}
+
+.polaroid {
+  background: white;
+  padding: 0.75rem 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 32px rgba(214, 51, 132, 0.15);
+  transform: rotate(-1deg);
+  transition: transform 0.3s;
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 0.25rem;
+}
+
+.polaroid-placeholder {
+  width: 100%;
+  aspect-ratio: 4/5;
+  border-radius: 0.25rem;
+  background: linear-gradient(160deg, #e8f5e9, #fff0f5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.placeholder-emoji {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.placeholder-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #6a5060;
+  font-weight: 500;
+}
+
+.polaroid-caption {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.polaroid-date {
+  display: block;
+  font-size: 0.75rem;
+  color: #c090a0;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+
+.polaroid-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #4a3040;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #f0c0d0;
+  transition: all 0.3s;
+  padding: 0;
+}
+
+.dot.active {
+  background: #ff6b9d;
+  width: 1.5rem;
+  border-radius: 0.25rem;
+}
+
+/* ── Nicknames ── */
+.nicknames-section {
+  margin: 2.5rem 0;
+}
+
+.nickname-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.nickname-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--card-color);
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  animation: slide-in 0.5s ease backwards;
+  animation-delay: var(--delay);
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.nickname-emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.nickname-name {
+  font-family: 'Sacramento', cursive;
+  font-size: 1.8rem;
+  color: #4a3040;
+}
+
+.fifty-btn {
+  display: block;
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  background: white;
+  border: 2px dashed #ff8fab;
+  border-radius: 1rem;
+  font-size: 0.95rem;
+  color: #8b6070;
+  text-align: center;
+  transition: all 0.4s ease;
+  line-height: 1.5;
+}
+
+.fifty-btn.revealed {
+  background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+  border-style: solid;
+  border-color: #ff6b9d;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 157, 0.3); }
+  50% { box-shadow: 0 0 20px 4px rgba(255, 107, 157, 0.2); }
+}
+
+.fifty-message {
+  font-size: 1rem;
+  color: #4a3040;
+}
+
+.fifty-sub {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: #a08090;
+  font-style: italic;
+}
+
+.fifty-extra {
+  display: block;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed #ffccd5;
+  font-size: 0.95rem;
+  color: #4a3040;
+  line-height: 1.5;
+}
+
+/* ── Music ── */
+.music-section {
+  margin: 2.5rem 0;
+}
+
+.music-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 8px 32px rgba(214, 51, 132, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.music-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.music-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.music-song {
+  font-family: 'Sacramento', cursive;
+  font-size: 1.6rem;
+  color: #4a3040;
+}
+
+.music-artist {
+  font-size: 0.9rem;
+  color: #a08090;
+}
+
+.spotify-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #1db954;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.85rem 1.5rem;
+  border-radius: 2rem;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.2s;
+  width: 100%;
+  justify-content: center;
+}
+
+.spotify-btn:active {
+  transform: scale(0.97);
+  background: #1aa34a;
+}
+
+/* ── Love letter ── */
+.letter-section {
+  margin: 2.5rem 0 1rem;
+}
+
+.letter-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 2rem 1.5rem 1.5rem;
+  box-shadow: 0 8px 32px rgba(214, 51, 132, 0.12);
+  position: relative;
+  text-align: center;
+}
+
+.letter-seal {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.letter-title {
+  font-family: 'Sacramento', cursive;
+  font-size: 2rem;
+  color: #d63384;
+  margin-bottom: 1rem;
+}
+
+.letter-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #6a5060;
+  margin-bottom: 0.75rem;
+}
+
+.letter-sign {
+  font-family: 'Sacramento', cursive;
+  font-size: 1.5rem;
+  color: #d63384;
+  margin-top: 1rem;
+}
+
+.letter-date {
+  font-size: 0.8rem;
+  color: #c090a0;
+  margin-top: 0.5rem;
+}
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  padding: 1.5rem 0;
+  font-size: 0.85rem;
+  color: #a08090;
+}
