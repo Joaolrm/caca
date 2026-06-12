@@ -408,6 +408,8 @@
   transition: transform 0.2s, background 0.2s;
   width: 100%;
   justify-content: center;
+  touch-action: manipulation;
+  cursor: pointer;
 }
 
 .spotify-btn:active {

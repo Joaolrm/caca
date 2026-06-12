@@ -159,8 +159,12 @@ function MusicSection() {
         <a
           className="spotify-btn"
           href={SPOTIFY_TRACK_URL}
-          target="_blank"
           rel="noopener noreferrer"
+          onClick={(e) => {
+            // WebViews (WhatsApp, Instagram, etc.) não abrem apps externos com target="_blank"
+            e.preventDefault()
+            window.location.assign(SPOTIFY_TRACK_URL)
+          }}
         >
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <path
